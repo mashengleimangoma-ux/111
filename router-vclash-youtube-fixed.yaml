@@ -1,0 +1,72 @@
+port: 7890
+socks-port: 7891
+redir-port: 7892
+mixed-port: 7893
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+external-controller: 0.0.0.0:9090
+
+dns:
+  enable: false
+  ipv6: false
+  listen: 0.0.0.0:53
+  nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+
+proxies:
+  - {name: "HK-EXP-1", server: gzdata1.233netpro.com, port: 10011, type: ss, cipher: aes-128-gcm, password: Sj10bnYDe7w6V29E, plugin: obfs, plugin-opts: {mode: http, host: 5748975814.m.ctrip.com}, udp: true}
+  - {name: "JP-EXP-1", server: shdata1.233netpro.com, port: 10021, type: ss, cipher: aes-128-gcm, password: Sj10bnYDe7w6V29E, plugin: obfs, plugin-opts: {mode: http, host: 5748975814.m.ctrip.com}, udp: true}
+  - {name: "SG-EXP-1", server: gzdata1.233netpro.com, port: 10031, type: ss, cipher: aes-128-gcm, password: Sj10bnYDe7w6V29E, plugin: obfs, plugin-opts: {mode: http, host: 5748975814.m.ctrip.com}, udp: true}
+  - {name: "US-EXP-1", server: shdata1.233netpro.com, port: 10051, type: ss, cipher: aes-128-gcm, password: Sj10bnYDe7w6V29E, plugin: obfs, plugin-opts: {mode: http, host: 5748975814.m.ctrip.com}, udp: true}
+  - {name: "HK-STD-1", server: gzdata1.233netpro.com, port: 11001, type: ss, cipher: aes-128-gcm, password: Sj10bnYDe7w6V29E, plugin: obfs, plugin-opts: {mode: http, host: 5748975814.m.ctrip.com}, udp: true}
+  - {name: "US-STD-1", server: shdata1.233netpro.com, port: 11021, type: ss, cipher: aes-128-gcm, password: Sj10bnYDe7w6V29E, plugin: obfs, plugin-opts: {mode: http, host: 5748975814.m.ctrip.com}, udp: true}
+
+proxy-groups:
+  - name: Proxies
+    type: select
+    proxies:
+      - HK-EXP-1
+      - JP-EXP-1
+      - SG-EXP-1
+      - US-EXP-1
+      - HK-STD-1
+      - US-STD-1
+      - DIRECT
+  - name: Final
+    type: select
+    proxies:
+      - Proxies
+      - DIRECT
+
+rules:
+  - DOMAIN-SUFFIX,openai.com,Proxies
+  - DOMAIN-SUFFIX,chatgpt.com,Proxies
+  - DOMAIN-SUFFIX,oaistatic.com,Proxies
+  - DOMAIN-SUFFIX,oaiusercontent.com,Proxies
+  - DOMAIN-SUFFIX,auth0.openai.com,Proxies
+  - DOMAIN-SUFFIX,google.com,Proxies
+  - DOMAIN-SUFFIX,gstatic.com,Proxies
+  - DOMAIN-SUFFIX,googleapis.com,Proxies
+  - DOMAIN-SUFFIX,googleusercontent.com,Proxies
+  - DOMAIN-SUFFIX,googlevideo.com,Proxies
+  - DOMAIN-SUFFIX,youtube.com,Proxies
+  - DOMAIN-SUFFIX,youtubei.googleapis.com,Proxies
+  - DOMAIN-SUFFIX,youtube-nocookie.com,Proxies
+  - DOMAIN-SUFFIX,ytimg.com,Proxies
+  - DOMAIN-SUFFIX,i.ytimg.com,Proxies
+  - DOMAIN-SUFFIX,yt3.ggpht.com,Proxies
+  - DOMAIN-SUFFIX,ggpht.com,Proxies
+  - DOMAIN-SUFFIX,youtu.be,Proxies
+  - DOMAIN-SUFFIX,yt.be,Proxies
+  - DOMAIN-SUFFIX,withyoutube.com,Proxies
+  - DOMAIN-SUFFIX,netflix.com,Proxies
+  - DOMAIN-SUFFIX,netflix.net,Proxies
+  - DOMAIN-SUFFIX,nflxvideo.net,Proxies
+  - DOMAIN-SUFFIX,nflximg.net,Proxies
+  - DOMAIN-SUFFIX,nflxext.com,Proxies
+  - DOMAIN-SUFFIX,nflxso.net,Proxies
+  - DOMAIN-SUFFIX,nflxsearch.net,Proxies
+  - MATCH,Proxies
